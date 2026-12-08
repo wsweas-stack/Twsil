@@ -20,7 +20,8 @@ class ShippingLabelService
         $qrPath = Storage::disk('local')->path($qrCode->image_path);
         abort_unless(is_file($qrPath), 404);
 
-        $qrDataUri = 'data:image/png;base64,' . base64_encode(file_get_contents($qrPath));
+        $mimeType = str_ends_with($qrPath, '.svg') ? 'image/svg+xml' : 'image/png';
+        $qrDataUri = 'data:' . $mimeType . ';base64,' . base64_encode(file_get_contents($qrPath));
 
         return Pdf::loadView('labels.shipment', compact('shipment', 'qrDataUri'))
             ->setPaper('a6', 'portrait')

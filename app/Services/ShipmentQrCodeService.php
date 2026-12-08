@@ -10,6 +10,7 @@ use Endroid\QrCode\ErrorCorrectionLevel;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\RoundBlockSizeMode;
 use Endroid\QrCode\Writer\PngWriter;
+use Endroid\QrCode\Writer\SvgWriter;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -28,7 +29,8 @@ class ShipmentQrCodeService
         }
 
         $token = Str::random(64);
-        $imagePath = 'shipment-labels/' . $shipment->id . '/qr.png';
+        $extension = $this->preferredExtension();
+        $imagePath = 'shipment-labels/' . $shipment->id . '/qr.' . $extension;
         $this->writeImage($token, $imagePath);
 
         try {
@@ -54,6 +56,12 @@ class ShipmentQrCodeService
 
     private function writeImageIfMissing(ShipmentQrCode $record): void
     {
+        if (! extension_loaded('gd') && str_ends_with($record->image_path, '.png')) {
+            $record->forceFill([
+                'image_path' => substr($record->image_path, 0, -4) . '.svg',
+            ])->save();
+        }
+
         if (! Storage::disk('local')->exists($record->image_path)) {
             $this->writeImage($record->token, $record->image_path);
         }
@@ -72,6 +80,15 @@ class ShipmentQrCodeService
             backgroundColor: new Color(255, 255, 255),
         );
 
-        Storage::disk('local')->put($path, (new PngWriter())->write($code)->getString());
+        $writer = str_ends_with($path, '.png') && extension_loaded('gd')
+            ? new PngWriter()
+            : new SvgWriter();
+
+        Storage::disk('local')->put($path, $writer->write($code)->getString());
+    }
+
+    private function preferredExtension(): string
+    {
+        return extension_loaded('gd') ? 'png' : 'svg';
     }
 }
