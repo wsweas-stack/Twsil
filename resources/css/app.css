@@ -381,7 +381,11 @@ body { color: var(--ink); background: var(--canvas); }
 }
 .track-band h2 { font-size: clamp(19px, 2.2vw, 24px); letter-spacing: -.025em; }
 .track-form { gap: 12px; }
-.track-form .form-control { min-width: 220px; }
+.track-form .form-control {
+    min-width: 220px;
+    border: 2px solid #CBD5E1;
+}
+.track-form .form-control:hover { border-color: #94A3B8; }
 .section-heading { max-width: 740px; margin-bottom: 36px; }
 .section-heading h2 { font-family: var(--font-display); letter-spacing: -.025em; }
 .hero-kicker { letter-spacing: .01em; }

@@ -787,7 +787,7 @@ body.mobile-menu-open .mobile-menu-backdrop {
 .track-input {
     width: 100%;
     background: var(--canvas-soft);
-    border: 1px solid var(--line);
+    border: 2px solid #CBD5E1;
     border-radius: 50px;
     padding: 12px 44px 12px 20px;
     font-size: 14px;
@@ -796,6 +796,10 @@ body.mobile-menu-open .mobile-menu-backdrop {
     outline: none;
     font-family: inherit;
     transition: all 0.2s ease;
+}
+
+.track-input:hover {
+    border-color: #94A3B8;
 }
 
 [dir="ltr"] .track-input {

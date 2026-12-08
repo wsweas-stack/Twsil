@@ -8,6 +8,12 @@
 - Status: In Progress
 - Last Updated: 2026-11-14
 
+## Shipment Tracking Input Border — 2026-12-08
+
+- **Request:** Make the shipment-tracking input border clearly visible.
+- **Change:** Strengthened the homepage tracking input border to `2px solid #CBD5E1`, added a darker `#94A3B8` hover state, and added the same stronger border to the dedicated tracking form. Existing red focus states remain intact.
+- **Verification:** Source updated; `npm run build` and browser viewport verification are pending because the Windows PowerShell runner is unavailable in this session.
+
 ## Production Mixed-Content and Seeder Test — 2026-11-15
 
 - **Issue:** The deployed homepage at `https://twsil.ethiodeploy.app` still emitted `http://twsil.ethiodeploy.app/build/assets/*.woff2` font URLs inside the inlined Vite font CSS. Browsers block these as mixed content, so Arabic/English web fonts failed to load over HTTPS.
